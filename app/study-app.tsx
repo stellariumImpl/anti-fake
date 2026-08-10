@@ -25,7 +25,7 @@ const shuffle = (items: Question[]) => {
 export default function StudyApp({ questions, wrongCount }: { questions: Question[]; wrongCount: number }) {
   const [mode, setMode] = useState<Mode>("all");
   const pool = useMemo(() => mode === "wrong" ? questions.filter((q) => !q.correct) : questions, [mode, questions]);
-  const [queue, setQueue] = useState<Question[]>(() => shuffle(questions));
+  const [queue, setQueue] = useState<Question[]>(questions);
   const [cursor, setCursor] = useState(0);
   const [selected, setSelected] = useState<string[]>([]);
   const [revealed, setRevealed] = useState(false);
@@ -87,6 +87,10 @@ export default function StudyApp({ questions, wrongCount }: { questions: Questio
   }, [current, nextQuestion, reveal, revealed]);
 
   const toggleStar = () => current && setStarred((prev) => prev.includes(current.index) ? prev.filter((id) => id !== current.index) : [...prev, current.index]);
+
+  useEffect(() => {
+    setQueue(shuffle(questions));
+  }, [questions]);
 
   if (!current) return null;
 
