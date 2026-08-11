@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 
 export default function Home() {
   const questions = [...records.wrong, ...records.correct] as Question[];
-  return <StudyApp questions={questions} wrongCount={records.wrong.length} />;
+  return <StudyApp questions={questions} />;
 }
