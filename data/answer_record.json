@@ -2435,6 +2435,67 @@
       "correct": false,
       "time": "2026-08-11T00:35:00.000Z",
       "index": 139
+    },
+    {
+      "question": "在紫外光下，第五套人民币50元、10元和1元的无色荧光特征呈现（）。",
+      "options": [
+        "红色荧光图案",
+        "绿色荧光图案",
+        "黄色荧光面额数字",
+        "蓝色荧光面额数字"
+      ],
+      "userAnswer": [
+        "蓝色荧光面额数字"
+      ],
+      "correctAnswer": [
+        "黄色荧光面额数字"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-11T01:20:29.893Z",
+      "wrongCount": 1,
+      "index": 140
+    },
+    {
+      "question": "根据法律规定，人民币（）。",
+      "options": [
+        "主币、辅币都是无限法偿；",
+        "主币无限法偿，辅币有限法偿；",
+        "主币、辅币都是有限法偿；",
+        "大面额主币无限法偿，小面额主币有限法偿。"
+      ],
+      "userAnswer": [
+        "主币、辅币都是有限法偿；"
+      ],
+      "correctAnswer": [
+        "主币、辅币都是无限法偿；"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-11T01:22:47.290Z",
+      "wrongCount": 2,
+      "index": 141,
+      "lastTime": "2026-08-11T01:22:52.105Z"
+    },
+    {
+      "question": "第二版欧元正面左侧为多种文字行名首写字母，50欧元及以上面额由（）种文字组成。",
+      "options": [
+        "10",
+        "5",
+        "9",
+        "6"
+      ],
+      "userAnswer": [
+        "6"
+      ],
+      "correctAnswer": [
+        "10"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-11T01:28:23.014Z",
+      "wrongCount": 1,
+      "index": 142
     }
   ]
 }
