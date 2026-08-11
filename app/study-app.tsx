@@ -11,8 +11,23 @@ export type Question = {
   index: number;
 };
 
-type Mode = "study" | "test";
+type Mode = "study" | "test" | "favorite";
 type TestAnswer = { question: Question; selected: string[]; correct: boolean };
+type StoredSession = {
+  mode: Mode;
+  queue: number[];
+  cursor: number;
+  selected: string[];
+  revealed: boolean;
+  reviewIds: number[];
+  masteredIds: number[];
+  missCounts: Record<number, number>;
+  testAnswers: Array<{ questionIndex: number; selected: string[]; correct: boolean }>;
+  finished: boolean;
+};
+
+const FAVORITES_KEY = "fanjia-favorite-questions";
+const SESSION_KEY = "fanjia-training-session-v1";
 
 const shuffle = (items: Question[]) => {
   const next = [...items];
@@ -37,6 +52,8 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
   const [missCounts, setMissCounts] = useState<Record<number, number>>({});
   const [testAnswers, setTestAnswers] = useState<TestAnswer[]>([]);
   const [finished, setFinished] = useState(false);
+  const [favoriteIds, setFavoriteIds] = useState<number[]>([]);
+  const [loaded, setLoaded] = useState(false);
 
   const current = queue[cursor];
   const isCorrect = current ? answerIsCorrect(current, selected) : false;
@@ -44,8 +61,9 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
   const testSize = Math.min(20, questions.length);
 
   const startMode = useCallback((nextMode: Mode) => {
+    const source = nextMode === "favorite" ? questions.filter((question) => favoriteIds.includes(question.index)) : questions;
     setMode(nextMode);
-    setQueue(shuffle(questions).slice(0, nextMode === "test" ? testSize : questions.length));
+    setQueue(shuffle(source).slice(0, nextMode === "test" ? testSize : source.length));
     setCursor(0);
     setSelected([]);
     setRevealed(false);
@@ -54,11 +72,74 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
     setMissCounts({});
     setTestAnswers([]);
     setFinished(false);
-  }, [questions, testSize]);
+  }, [favoriteIds, questions, testSize]);
 
   useEffect(() => {
-    setQueue(shuffle(questions));
+    const byIndex = new Map(questions.map((question) => [question.index, question]));
+    try {
+      const storedFavorites = JSON.parse(localStorage.getItem(FAVORITES_KEY) ?? "[]") as number[];
+      setFavoriteIds(storedFavorites.filter((id) => byIndex.has(id)));
+      const stored = JSON.parse(sessionStorage.getItem(SESSION_KEY) ?? "null") as StoredSession | null;
+      if (stored) {
+        const restoredQueue = stored.queue.map((id) => byIndex.get(id)).filter((question): question is Question => Boolean(question));
+        if (restoredQueue.length && stored.cursor >= 0 && stored.cursor < restoredQueue.length) {
+          setMode(stored.mode);
+          setQueue(restoredQueue);
+          setCursor(stored.cursor);
+          setSelected(stored.selected);
+          setRevealed(stored.revealed);
+          setReviewIds(stored.reviewIds.filter((id) => byIndex.has(id)));
+          setMasteredIds(stored.masteredIds.filter((id) => byIndex.has(id)));
+          setMissCounts(stored.missCounts);
+          setTestAnswers(stored.testAnswers.flatMap((answer) => {
+            const question = byIndex.get(answer.questionIndex);
+            return question ? [{ question, selected: answer.selected, correct: answer.correct }] : [];
+          }));
+          setFinished(stored.finished);
+        } else setQueue(shuffle(questions));
+      } else setQueue(shuffle(questions));
+    } catch {
+      setQueue(shuffle(questions));
+    }
+    setLoaded(true);
   }, [questions]);
+
+  useEffect(() => {
+    if (!loaded) return;
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(favoriteIds));
+  }, [favoriteIds, loaded]);
+
+  useEffect(() => {
+    if (!loaded || !queue.length) return;
+    const stored: StoredSession = {
+      mode,
+      queue: queue.map((question) => question.index),
+      cursor,
+      selected,
+      revealed,
+      reviewIds,
+      masteredIds,
+      missCounts,
+      testAnswers: testAnswers.map((answer) => ({ questionIndex: answer.question.index, selected: answer.selected, correct: answer.correct })),
+      finished,
+    };
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(stored));
+  }, [cursor, finished, loaded, masteredIds, missCounts, mode, queue, revealed, reviewIds, selected, testAnswers]);
+
+  const toggleFavorite = () => {
+    if (!current) return;
+    const adding = !favoriteIds.includes(current.index);
+    setFavoriteIds((prev) => adding ? [...prev, current.index] : prev.filter((id) => id !== current.index));
+    if (adding && mode !== "favorite") {
+      setQueue((prev) => {
+        if (prev.slice(cursor + 1).some((question) => question.index === current.index)) return prev;
+        const next = [...prev];
+        const gap = 4 + Math.floor(Math.random() * 5);
+        next.splice(Math.min(cursor + gap + 1, next.length), 0, current);
+        return next;
+      });
+    }
+  };
 
   const selectOption = useCallback((option: string) => {
     if (!current || revealed || finished) return;
@@ -135,17 +216,18 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
         <nav aria-label="训练模式">
           <button className={mode === "study" ? "active" : ""} onClick={() => startMode("study")}>背题模式</button>
           <button className={mode === "test" ? "active" : ""} onClick={() => startMode("test")}>测试模式</button>
+          <button className={mode === "favorite" ? "active" : ""} onClick={() => startMode("favorite")}>收藏模式</button>
         </nav>
       </header>
 
       <section className="content" aria-live="polite">
         {finished ? (
           <div className="result-card">
-            {mode === "study" ? <>
+            {mode !== "test" ? <>
               <p className="kicker">本轮完成</p>
               <h1>{reviewIds.length ? `还有 ${reviewIds.length} 道题需要巩固` : "这一轮全部掌握"}</h1>
               <p>共掌握 {masteredIds.length} 道题。答错的题已经在本轮后段重新检查，只有复答正确才算掌握。</p>
-              <button className="primary" onClick={() => startMode("study")}>再背一轮</button>
+              <button className="primary" onClick={() => startMode(mode)}>{mode === "favorite" ? "再练收藏题" : "再背一轮"}</button>
             </> : <>
               <p className="kicker">测试结果</p>
               <div className="score">{testCorrect}<span> / {testAnswers.length}</span></div>
@@ -164,23 +246,28 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
           <article className="question-card">
             <div className="question-meta">
               <span>{current.type === "multiple" ? "多选题" : "单选题"}</span>
-              <b>{mode === "study" ? (isReview ? "复习题 · 再检查一次" : "背题模式") : "测试模式"}</b>
+              <div className="meta-actions">
+                <b>{mode === "study" ? (isReview ? "复习题 · 再检查一次" : "背题模式") : mode === "favorite" ? "收藏模式" : "测试模式"}</b>
+                <button className={`favorite-button ${favoriteIds.includes(current.index) ? "is-favorite" : ""}`} onClick={toggleFavorite} aria-label={favoriteIds.includes(current.index) ? "取消收藏" : "收藏题目"}>
+                  {favoriteIds.includes(current.index) ? "★" : "☆"}
+                </button>
+              </div>
             </div>
             <h1>{current.question}</h1>
             <div className="options">
               {current.options.map((option, index) => {
                 const picked = selected.includes(option);
                 const answer = current.correctAnswer.includes(option);
-                const state = mode === "study" && revealed ? answer ? "correct" : picked ? "wrong" : "" : picked ? "selected" : "";
+                const state = mode !== "test" && revealed ? answer ? "correct" : picked ? "wrong" : "" : picked ? "selected" : "";
                 return <button key={`${index}-${option}`} className={`option ${state}`} disabled={revealed} onClick={() => selectOption(option)}>
                   <span className="letter">{String.fromCharCode(65 + index)}</span>
                   <span>{option}</span>
-                  <span className="mark">{mode === "study" && revealed && answer ? "✓" : mode === "study" && revealed && picked ? "×" : ""}</span>
+                  <span className="mark">{mode !== "test" && revealed && answer ? "✓" : mode !== "test" && revealed && picked ? "×" : ""}</span>
                 </button>;
               })}
             </div>
 
-            {mode === "study" && revealed && <div className={`feedback ${isCorrect ? "right" : "wrong-feedback"}`}>
+            {mode !== "test" && revealed && <div className={`feedback ${isCorrect ? "right" : "wrong-feedback"}`}>
               <strong>{isCorrect ? (isReview ? "复答正确，这道题已掌握" : "回答正确") : "回答错误，将在随机间隔后再次出现"}</strong>
               <span>正确答案：{current.correctAnswer.join("、")}</span>
             </div>}
@@ -189,7 +276,12 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
               {mode === "test" ? (cursor === queue.length - 1 ? "提交测试" : "下一题") : revealed ? "继续" : "确认答案"}
             </button>
           </article>
-        </> : null}
+        </> : mode === "favorite" ? <div className="result-card empty-favorites">
+          <p className="kicker">收藏模式</p>
+          <h1>还没有收藏题目</h1>
+          <p>在背题或测试时点击星标，收藏的题会安排到后面再出现。</p>
+          <button className="primary" onClick={() => startMode("study")}>去背题</button>
+        </div> : null}
       </section>
     </main>
   );
