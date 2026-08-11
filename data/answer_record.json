@@ -177,8 +177,9 @@
       "type": "single",
       "correct": true,
       "time": "2026-08-11T01:51:59.251Z",
-      "correctCount": 1,
-      "index": 151
+      "correctCount": 2,
+      "index": 151,
+      "lastTime": "2026-08-11T03:04:48.843Z"
     },
     {
       "question": "金融机构对于查询人提供的冠字号码查询申请证明材料不完备的，应当（）。",
@@ -339,6 +340,166 @@
       "time": "2026-08-11T01:58:22.449Z",
       "correctCount": 1,
       "index": 161
+    },
+    {
+      "question": "美元彩钞版各面额（）应用了雕刻凹印。",
+      "options": [
+        "主景人像",
+        "彩色底纹",
+        "两个印章",
+        "冠字号码"
+      ],
+      "userAnswer": [
+        "主景人像"
+      ],
+      "correctAnswer": [
+        "主景人像"
+      ],
+      "type": "single",
+      "correct": true,
+      "time": "2026-08-11T02:39:40.283Z",
+      "correctCount": 1,
+      "index": 206
+    },
+    {
+      "question": "第五套人民币10元、5元和1元的有色荧光特征位于（）。",
+      "options": [
+        "正面上部胶印底纹",
+        "正面团花下胶印底纹",
+        "背面主景两侧胶印底纹",
+        "背面主景上下方胶印底纹"
+      ],
+      "userAnswer": [
+        "背面主景两侧胶印底纹"
+      ],
+      "correctAnswer": [
+        "背面主景两侧胶印底纹"
+      ],
+      "type": "single",
+      "correct": true,
+      "time": "2026-08-11T02:49:25.198Z",
+      "correctCount": 1,
+      "index": 207
+    },
+    {
+      "question": "大头版和彩钞版10美元及以上4种面额应用了光变油墨面额数字，其位置在（）。",
+      "options": [
+        "正面左下角",
+        "正面右下角",
+        "背面右下角",
+        "背面左下角"
+      ],
+      "userAnswer": [
+        "正面右下角"
+      ],
+      "correctAnswer": [
+        "正面右下角"
+      ],
+      "type": "single",
+      "correct": true,
+      "time": "2026-08-11T02:52:34.014Z",
+      "correctCount": 1,
+      "index": 211
+    },
+    {
+      "question": "第五套人民币纸币（）个年版和（）个面额。",
+      "options": [
+        "5，8；",
+        "4，7；",
+        "4，6；",
+        "5，6。"
+      ],
+      "userAnswer": [
+        "5，6。"
+      ],
+      "correctAnswer": [
+        "5，6。"
+      ],
+      "type": "single",
+      "correct": true,
+      "time": "2026-08-11T02:57:22.480Z",
+      "correctCount": 1,
+      "index": 213
+    },
+    {
+      "question": "港元2010年版的光彩光变图案位于正面（）。",
+      "options": [
+        "左上角",
+        "右上角",
+        "左下角",
+        "右下角"
+      ],
+      "userAnswer": [
+        "右上角"
+      ],
+      "correctAnswer": [
+        "右上角"
+      ],
+      "type": "single",
+      "correct": true,
+      "time": "2026-08-11T03:05:57.789Z",
+      "correctCount": 1,
+      "index": 216
+    },
+    {
+      "question": "冠字号码查询结果显示由查询单位付出的假币，查询单位应当向查询人（）。",
+      "options": [
+        "全额赔付",
+        "双倍赔付",
+        "协议赔付",
+        "不予赔付"
+      ],
+      "userAnswer": [
+        "全额赔付"
+      ],
+      "correctAnswer": [
+        "全额赔付"
+      ],
+      "type": "single",
+      "correct": true,
+      "time": "2026-08-11T03:09:02.720Z",
+      "correctCount": 1,
+      "index": 218
+    },
+    {
+      "question": "公众如对所支取或兑换的货币真伪有异议，经金融机构鉴别确认是假币的，有义务告知当事人通过（）来判别假币是否由其付出。",
+      "options": [
+        "货币真伪鉴定；",
+        "冠字号码查询；",
+        "行政复议；",
+        "行政诉讼。"
+      ],
+      "userAnswer": [
+        "冠字号码查询；"
+      ],
+      "correctAnswer": [
+        "冠字号码查询；"
+      ],
+      "type": "single",
+      "correct": true,
+      "time": "2026-08-11T03:11:21.484Z",
+      "correctCount": 1,
+      "index": 220
+    },
+    {
+      "question": "在紫外光下，第五套人民币20元和5元的无色荧光特征呈现（）。",
+      "options": [
+        "黄色荧光面额数字",
+        "绿色荧光图案",
+        "红色荧光图案",
+        "蓝色荧光面额数字"
+      ],
+      "userAnswer": [
+        "黄色荧光面额数字"
+      ],
+      "correctAnswer": [
+        "黄色荧光面额数字"
+      ],
+      "type": "single",
+      "correct": true,
+      "time": "2026-08-11T03:12:08.349Z",
+      "correctCount": 1,
+      "index": 221
     }
   ],
   "wrong": [
@@ -1795,7 +1956,9 @@
       "type": "single",
       "correct": false,
       "time": "2026-08-11T00:35:00.000Z",
-      "index": 88
+      "index": 88,
+      "wrongCount": 2,
+      "lastTime": "2026-08-11T02:58:14.361Z"
     },
     {
       "question": "第一版欧元在正面水印窗右侧设置了（）。",
@@ -2943,7 +3106,9 @@
       "type": "single",
       "correct": false,
       "time": "2026-08-11T02:00:00.000Z",
-      "index": 165
+      "index": 165,
+      "wrongCount": 1,
+      "lastTime": "2026-08-11T03:06:25.209Z"
     },
     {
       "question": "根据《人民币鉴别仪通用技术条件》(GB 16999-2010)，鉴别仪使用寿命一般为（）年。",
@@ -3614,6 +3779,186 @@
       "correct": false,
       "time": "2026-08-11T02:00:00.000Z",
       "index": 204
+    },
+    {
+      "question": "金融机构在办理现金存取业务时发现假人民币硬币，正确的处理方法是（）。",
+      "options": [
+        "当面以统一格式的专用袋封装并在封口处加盖“假币”印章",
+        "当面加盖“假币”印章，并以统一格式的专用袋封装",
+        "应当面加盖“假币”印章",
+        "多笔收缴可以合并封装"
+      ],
+      "userAnswer": [
+        "当面加盖“假币”印章，并以统一格式的专用袋封装"
+      ],
+      "correctAnswer": [
+        "当面以统一格式的专用袋封装并在封口处加盖“假币”印章"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-11T02:39:26.953Z",
+      "wrongCount": 1,
+      "index": 205
+    },
+    {
+      "question": "《中国人民银行货币鉴别及假币收缴、鉴定管理办法》中所指的人民币（）。",
+      "options": [
+        "不包括已退出流通的第四套人民币",
+        "不包括贵金属纪念币",
+        "包括人民币纸币和硬币",
+        "不包括普通纪念币"
+      ],
+      "userAnswer": [
+        "不包括贵金属纪念币"
+      ],
+      "correctAnswer": [
+        "包括人民币纸币和硬币"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-11T02:50:16.166Z",
+      "wrongCount": 1,
+      "index": 208
+    },
+    {
+      "question": "公众申请查询冠字号码超过申请时效的，查询受理单位（）受理查询申请。",
+      "options": [
+        "应该",
+        "不予",
+        "由受理单位视情决定",
+        "告知公众向当地人民银行申请"
+      ],
+      "userAnswer": [
+        "告知公众向当地人民银行申请"
+      ],
+      "correctAnswer": [
+        "不予"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-11T02:51:33.116Z",
+      "wrongCount": 1,
+      "index": 209
+    },
+    {
+      "question": "金融机构发生假币流失和涉假舆情的信息报告时间是（）。",
+      "options": [
+        "都是1个工作日",
+        "都是立即报告",
+        "都是3个工作日",
+        "假币流失1个工作日，涉假舆情3个工作日"
+      ],
+      "userAnswer": [
+        "假币流失1个工作日，涉假舆情3个工作日"
+      ],
+      "correctAnswer": [
+        "都是1个工作日"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-11T02:51:55.297Z",
+      "wrongCount": 1,
+      "index": 210
+    },
+    {
+      "question": "改变观察角度，2019年版50元的动感光变镂空安全线颜色在（）之间变化。",
+      "options": [
+        "金色和绿色",
+        "黄色和蓝绿色",
+        "红色和绿色",
+        "红色和黄色"
+      ],
+      "userAnswer": [
+        "金色和绿色"
+      ],
+      "correctAnswer": [
+        "红色和绿色"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-11T02:55:19.397Z",
+      "wrongCount": 1,
+      "index": 212
+    },
+    {
+      "question": "改变观察角度，人民币2019年版20元、2020年版5元的光彩光变面额数字的颜色在（）之间交替变化。",
+      "options": [
+        "蓝色和绿色",
+        "金色和红色",
+        "金色和绿色",
+        "棕色和红色"
+      ],
+      "userAnswer": [
+        "金色和红色"
+      ],
+      "correctAnswer": [
+        "金色和绿色"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-11T03:00:20.902Z",
+      "wrongCount": 1,
+      "index": 214
+    },
+    {
+      "question": "人民币2015年版和2019年版10元及以上面额在正面右侧位置增加了（）。",
+      "options": [
+        "竖号码",
+        "凹印手感线",
+        "盲文面额标记",
+        "隐形面额数字"
+      ],
+      "userAnswer": [
+        "凹印手感线"
+      ],
+      "correctAnswer": [
+        "竖号码"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-11T03:04:15.312Z",
+      "wrongCount": 1,
+      "index": 215
+    },
+    {
+      "question": "在紫外光下，可见人民币2019年版在（）分布的无色荧光纤维。",
+      "options": [
+        "水印区域随机；",
+        "票面中部纵向；",
+        "整个票面随机；",
+        "票面右侧纵向。"
+      ],
+      "userAnswer": [
+        "票面右侧纵向。"
+      ],
+      "correctAnswer": [
+        "整个票面随机；"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-11T03:08:06.356Z",
+      "wrongCount": 1,
+      "index": 217
+    },
+    {
+      "question": "金融机构的柜台或自助设备办理的取款业务，通过查询系统可以提供业务发生当天（或时段）各各钞箱或该柜台所有现金的冠字号码文本及图像，但无法向客户提供与所取现钞冠字号码一一对应的记录，应张贴（）。",
+      "options": [
+        "黄标",
+        "红标",
+        "蓝标",
+        "绿标"
+      ],
+      "userAnswer": [
+        "红标"
+      ],
+      "correctAnswer": [
+        "黄标"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-11T03:10:25.635Z",
+      "wrongCount": 1,
+      "index": 219
     }
   ]
 }
