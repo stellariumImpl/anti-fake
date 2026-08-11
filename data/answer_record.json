@@ -99,6 +99,186 @@
       "time": "2026-08-11T00:17:03.518Z",
       "correctCount": 1,
       "index": 75
+    },
+    {
+      "question": "安全线属于（）防伪技术。",
+      "options": [
+        "油墨；",
+        "纸张；",
+        "印刷；",
+        "制版。"
+      ],
+      "userAnswer": [
+        "纸张；"
+      ],
+      "correctAnswer": [
+        "纸张；"
+      ],
+      "type": "single",
+      "correct": true,
+      "time": "2026-08-11T01:44:06.768Z",
+      "correctCount": 1,
+      "index": 146
+    },
+    {
+      "question": "关于第五套人民币应用的缩微文字特征，错误的表述是（）。",
+      "options": [
+        "只有一处特征",
+        "可以有效阻止一般分辨率的数码设备复制",
+        "裸眼很难识别，需要放大观察",
+        "凹印缩微字体高度在0.25毫米左右"
+      ],
+      "userAnswer": [
+        "只有一处特征"
+      ],
+      "correctAnswer": [
+        "只有一处特征"
+      ],
+      "type": "single",
+      "correct": true,
+      "time": "2026-08-11T01:45:17.819Z",
+      "correctCount": 1,
+      "index": 148
+    },
+    {
+      "question": "人民币2015年版100元的光变镂空开窗安全线（）。",
+      "options": [
+        "在正面左侧",
+        "在正面右侧",
+        "在背面开窗",
+        "变色效果为金色和绿色"
+      ],
+      "userAnswer": [
+        "在正面右侧"
+      ],
+      "correctAnswer": [
+        "在正面右侧"
+      ],
+      "type": "single",
+      "correct": true,
+      "time": "2026-08-11T01:47:08.436Z",
+      "correctCount": 1,
+      "index": 149
+    },
+    {
+      "question": "第一套人民币于（）首次发行。",
+      "options": [
+        "17807",
+        "17868",
+        "18172",
+        "18233"
+      ],
+      "userAnswer": [
+        "17868"
+      ],
+      "correctAnswer": [
+        "17868"
+      ],
+      "type": "single",
+      "correct": true,
+      "time": "2026-08-11T01:51:59.251Z",
+      "correctCount": 1,
+      "index": 151
+    },
+    {
+      "question": "金融机构对于查询人提供的冠字号码查询申请证明材料不完备的，应当（）。",
+      "options": [
+        "直接拒绝查询人申请",
+        "正常受理查询申请",
+        "收取相关费用给予查询",
+        "当面告知查询人补齐相关材料"
+      ],
+      "userAnswer": [
+        "当面告知查询人补齐相关材料"
+      ],
+      "correctAnswer": [
+        "当面告知查询人补齐相关材料"
+      ],
+      "type": "single",
+      "correct": true,
+      "time": "2026-08-11T01:52:38.584Z",
+      "correctCount": 1,
+      "index": 152
+    },
+    {
+      "question": "人民币现金机具按鉴别对象分为（）鉴别机具与（）鉴别机具两类。",
+      "options": [
+        "纸币，硬币；",
+        "纸币，塑料钞；",
+        "普通金属币，贵金属币；",
+        "流通中人民币与退出流通人民币。"
+      ],
+      "userAnswer": [
+        "纸币，硬币；"
+      ],
+      "correctAnswer": [
+        "纸币，硬币；"
+      ],
+      "type": "single",
+      "correct": true,
+      "time": "2026-08-11T01:53:11.969Z",
+      "correctCount": 1,
+      "index": 153
+    },
+    {
+      "question": "美元纸币在（）以后发行的各年版纸币背面设置了红外油墨特征。",
+      "options": [
+        "1990年",
+        "2001年",
+        "1996年",
+        "1998年"
+      ],
+      "userAnswer": [
+        "1998年"
+      ],
+      "correctAnswer": [
+        "1998年"
+      ],
+      "type": "single",
+      "correct": true,
+      "time": "2026-08-11T01:53:26.833Z",
+      "correctCount": 1,
+      "index": 154
+    },
+    {
+      "question": "金融机构冠字号码查询信息系统的数据应至少保存（）。",
+      "options": [
+        "1个月",
+        "2个月",
+        "3个月",
+        "30个工作日"
+      ],
+      "userAnswer": [
+        "3个月"
+      ],
+      "correctAnswer": [
+        "3个月"
+      ],
+      "type": "single",
+      "correct": true,
+      "time": "2026-08-11T01:54:24.536Z",
+      "correctCount": 1,
+      "index": 155
+    },
+    {
+      "question": "在紫外光下，港元2010年版正面右下角对印图案呈现（）颜色的荧光。",
+      "options": [
+        "无",
+        "3种",
+        "2种",
+        "1种"
+      ],
+      "userAnswer": [
+        "2种"
+      ],
+      "correctAnswer": [
+        "2种"
+      ],
+      "type": "single",
+      "correct": true,
+      "time": "2026-08-11T01:54:35.118Z",
+      "correctCount": 1,
+      "index": 156
     }
   ],
   "wrong": [
@@ -2496,6 +2676,106 @@
       "time": "2026-08-11T01:28:23.014Z",
       "wrongCount": 1,
       "index": 142
+    },
+    {
+      "question": "关于人民币1999年版和2005年版10元和5元凹印缩微文字特征，错误的表述是（）。",
+      "options": [
+        "在正面主景下方有凹印缩微；",
+        "在正面右上角隐形面额数字外围有凹印缩微；",
+        "在背面左下大面额数字内有凹印缩微；",
+        "在背面主景下方有数排凹印缩微。"
+      ],
+      "userAnswer": [
+        "在背面主景下方有数排凹印缩微。"
+      ],
+      "correctAnswer": [
+        "在正面主景下方有凹印缩微；"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-11T01:30:40.565Z",
+      "wrongCount": 1,
+      "index": 143
+    },
+    {
+      "question": "第二版欧元全息特征统一为条状，位于（）。",
+      "options": [
+        "正面左侧",
+        "背面左侧",
+        "背面右侧",
+        "正面右侧"
+      ],
+      "userAnswer": [
+        "背面右侧"
+      ],
+      "correctAnswer": [
+        "正面右侧"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-11T01:42:52.320Z",
+      "wrongCount": 1,
+      "index": 144
+    },
+    {
+      "question": "《中国人民银行货币鉴别及假币收缴、鉴定管理办法》从（）开始实施。",
+      "options": [
+        "2020年4月1日；",
+        "2019年9月18日；",
+        "2020年10月31日；",
+        "2020年6月1日。"
+      ],
+      "userAnswer": [
+        "2020年10月31日；"
+      ],
+      "correctAnswer": [
+        "2020年4月1日；"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-11T01:43:38.101Z",
+      "wrongCount": 1,
+      "index": 145
+    },
+    {
+      "question": "人民币2020年版5元的凹印对印特征有（）处。",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "以上都不对"
+      ],
+      "userAnswer": [
+        "3"
+      ],
+      "correctAnswer": [
+        "2"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-11T01:44:26.503Z",
+      "wrongCount": 1,
+      "index": 147
+    },
+    {
+      "question": "第五套人民币（）未应用雕刻凹印。",
+      "options": [
+        "正面主景人像",
+        "正面国徽、行名",
+        "背面主景",
+        "冠字号码"
+      ],
+      "userAnswer": [
+        "背面主景"
+      ],
+      "correctAnswer": [
+        "冠字号码"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-11T01:51:24.902Z",
+      "wrongCount": 1,
+      "index": 150
     }
   ]
 }
