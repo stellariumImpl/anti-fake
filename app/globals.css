@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-:root { --ink:#eef7ff; --muted:#9eb0bd; --blue:#368be8; --panel:rgba(8,14,29,.86); --line:rgba(133,171,206,.24); --orange:#e98d3f; }
+:root { --ink:#eef7ff; --muted:#a9bac6; --blue:#368be8; --panel:rgba(5,11,25,.58); --line:rgba(148,185,219,.32); --orange:#e98d3f; }
 * { box-sizing:border-box; }
 body { margin:0; color:var(--ink); background:#020615; font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif; }
 body::before { content:""; position:fixed; inset:0; z-index:-2; background:url('/training-background.png') center center / cover no-repeat; }
@@ -13,11 +13,11 @@ nav { display:flex; gap:4px; padding:4px; background:rgba(19,31,56,.82); border:
 nav button { border:0; border-radius:6px; padding:8px 18px; background:transparent; color:#91a5b7; cursor:pointer; font-size:14px; }
 nav button:hover { color:#dcecff; }.active { color:white!important; background:linear-gradient(135deg,#276fbd,#5351a8)!important; box-shadow:0 4px 14px rgba(30,111,208,.28); }
 .content { width:min(720px,calc(100vw - 32px)); margin:0 auto; padding:52px 0 80px; }
-.question-card,.result-card { background:var(--panel); border:1px solid rgba(126,169,212,.28); border-radius:14px; padding:34px 38px; box-shadow:0 24px 70px rgba(0,0,0,.52),inset 0 1px rgba(255,255,255,.035); backdrop-filter:blur(18px); }
+.question-card,.result-card { background:var(--panel); border:1px solid rgba(150,190,226,.34); border-radius:14px; padding:34px 38px; box-shadow:0 24px 70px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.05); backdrop-filter:blur(6px); }
 .question-meta { display:flex; justify-content:space-between; color:var(--muted); font-size:12px; }.question-meta>span { color:#8dd7ff; background:rgba(33,113,158,.24); border:1px solid rgba(94,192,237,.16); padding:5px 9px; border-radius:4px; }.question-meta b { color:#91a5b5; font-weight:normal; }
 h1 { color:#f5f8ff; font-family:Georgia,"STSong","Songti SC",serif; font-size:25px; font-weight:500; line-height:1.65; margin:22px 0 28px; text-shadow:0 2px 12px rgba(0,0,0,.4); }
 .options { display:grid; gap:10px; }
-.option { width:100%; min-height:56px; display:grid; grid-template-columns:32px 1fr 22px; align-items:center; gap:11px; padding:10px 15px; border:1px solid rgba(136,170,204,.25); border-radius:8px; background:rgba(17,28,50,.78); color:#d9e7f2; text-align:left; cursor:pointer; transition:border-color .18s,background .18s,transform .18s; }
+.option { width:100%; min-height:56px; display:grid; grid-template-columns:32px 1fr 22px; align-items:center; gap:11px; padding:10px 15px; border:1px solid rgba(154,188,219,.34); border-radius:8px; background:rgba(12,24,46,.52); color:#edf6ff; text-align:left; cursor:pointer; text-shadow:0 1px 6px rgba(0,0,0,.7); transition:border-color .18s,background .18s,transform .18s; }
 .option:hover:not(:disabled) { border-color:rgba(88,175,239,.65); background:rgba(25,43,73,.9); transform:translateY(-1px); }.option:disabled { opacity:1; cursor:default; }
 .letter { width:28px; height:28px; display:grid; place-items:center; border:1px solid rgba(144,180,210,.48); border-radius:50%; color:#a5bfd1; font-family:Georgia,serif; font-size:13px; }
 .option.selected { border-color:#4e9fe5; box-shadow:0 0 0 1px #4e9fe5,0 0 22px rgba(53,133,220,.15); background:rgba(26,67,109,.88); }.option.selected .letter { color:white; border-color:#398bdd; background:#327bc6; }
@@ -30,5 +30,5 @@ h1 { color:#f5f8ff; font-family:Georgia,"STSong","Songti SC",serif; font-size:25
 .result-card { text-align:center; padding-top:48px; }.result-card .kicker { color:#f2a45e; font-size:12px; font-weight:bold; letter-spacing:.16em; }.result-card h1 { margin-bottom:12px; }.result-card>p { color:var(--muted); line-height:1.7; }.result-card>.primary { margin-top:20px; }
 .score { font-family:Georgia,serif; font-size:70px; color:#65b7ff; margin:22px 0 0; }.score span { font-size:28px; color:var(--muted); }
 .mistakes { display:grid; gap:10px; text-align:left; margin:28px 0; max-height:330px; overflow:auto; }.mistakes div { display:flex; flex-direction:column; gap:7px; padding:14px; border:1px solid var(--line); background:rgba(18,29,49,.62); border-radius:7px; font-size:13px; line-height:1.55; }.mistakes span { color:#ffae93; }
-@media (max-width:600px) { body::before { background-position:56% center; }header { height:auto; padding:14px 16px; gap:12px; }.brand { font-size:17px; }nav button { padding:8px 12px; }.content { padding-top:28px; width:calc(100vw - 24px); }.question-card,.result-card { padding:24px 17px; background:rgba(7,13,27,.91); }h1 { font-size:21px; }.option { padding:9px 10px; }.submit { width:100%; }.score { font-size:58px; } }
+@media (max-width:600px) { body::before { background-position:56% center; }header { height:auto; padding:14px 16px; gap:12px; }.brand { font-size:17px; }nav button { padding:8px 12px; }.content { padding-top:28px; width:calc(100vw - 24px); }.question-card,.result-card { padding:24px 17px; background:rgba(5,11,25,.66); }h1 { font-size:21px; }.option { padding:9px 10px; }.submit { width:100%; }.score { font-size:58px; } }
 @media (prefers-reduced-motion:reduce) { * { transition:none!important; } }
