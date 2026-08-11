@@ -11,9 +11,6 @@ nav { display:flex; gap:4px; padding:4px; background:#e8e5db; border-radius:8px;
 nav button { border:0; border-radius:6px; padding:8px 18px; background:transparent; color:var(--muted); cursor:pointer; font-size:14px; }
 nav button.active { color:white; background:var(--green); }
 .content { width:min(720px,calc(100vw - 32px)); margin:0 auto; padding:52px 0 80px; }
-.progress { display:flex; justify-content:space-between; color:var(--muted); font-size:13px; margin-bottom:12px; }
-.progress strong { color:var(--ink); }
-.bar { height:3px; background:#dcd8ce; margin-bottom:20px; overflow:hidden; }.bar span { display:block; height:100%; background:var(--orange); transition:width .2s; }
 .question-card,.result-card { background:var(--card); border:1px solid rgba(25,50,42,.12); border-radius:12px; padding:34px 38px; box-shadow:0 16px 40px rgba(44,51,43,.07); }
 .question-meta { display:flex; justify-content:space-between; color:var(--muted); font-size:12px; }.question-meta>span { color:var(--green); background:#e7eee9; padding:5px 9px; border-radius:4px; }.question-meta b { font-weight:normal; }
 h1 { font-family:Georgia,"STSong","Songti SC",serif; font-size:25px; font-weight:500; line-height:1.65; margin:22px 0 28px; }

@@ -34,6 +34,7 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
   const [revealed, setRevealed] = useState(false);
   const [reviewIds, setReviewIds] = useState<number[]>([]);
   const [masteredIds, setMasteredIds] = useState<number[]>([]);
+  const [missCounts, setMissCounts] = useState<Record<number, number>>({});
   const [testAnswers, setTestAnswers] = useState<TestAnswer[]>([]);
   const [finished, setFinished] = useState(false);
 
@@ -50,6 +51,7 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
     setRevealed(false);
     setReviewIds([]);
     setMasteredIds([]);
+    setMissCounts({});
     setTestAnswers([]);
     setFinished(false);
   }, [questions, testSize]);
@@ -71,11 +73,21 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
       setMasteredIds((prev) => prev.includes(current.index) ? prev : [...prev, current.index]);
       setReviewIds((prev) => prev.filter((id) => id !== current.index));
     } else {
+      const missNumber = (missCounts[current.index] ?? 0) + 1;
+      const [minimumGap, maximumGap] = missNumber === 1 ? [3, 5] : missNumber === 2 ? [7, 10] : [12, 18];
+      const gap = minimumGap + Math.floor(Math.random() * (maximumGap - minimumGap + 1));
+      setMissCounts((prev) => ({ ...prev, [current.index]: missNumber }));
       setMasteredIds((prev) => prev.filter((id) => id !== current.index));
       setReviewIds((prev) => prev.includes(current.index) ? prev : [...prev, current.index]);
       setQueue((prev) => {
         const next = [...prev];
-        const insertAt = Math.min(cursor + 4, next.length);
+        const target = cursor + gap + 1;
+        if (target > next.length) {
+          const needed = target - next.length;
+          const fillers = shuffle(questions.filter((question) => question.index !== current.index)).slice(0, needed);
+          next.push(...fillers);
+        }
+        const insertAt = Math.min(target, next.length);
         next.splice(insertAt, 0, current);
         return next;
       });
@@ -149,14 +161,11 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
             </>}
           </div>
         ) : current ? <>
-          <div className="progress">
-            <span>{mode === "study" ? (isReview ? "复习题 · 再检查一次" : "背题中") : "测试中 · 提交前不显示答案"}</span>
-            <strong>{cursor + 1} / {queue.length}</strong>
-          </div>
-          <div className="bar"><span style={{ width: `${((cursor + 1) / queue.length) * 100}%` }} /></div>
-
           <article className="question-card">
-            <div className="question-meta"><span>{current.type === "multiple" ? "多选题" : "单选题"}</span>{mode === "study" && <b>已掌握 {masteredIds.length}</b>}</div>
+            <div className="question-meta">
+              <span>{current.type === "multiple" ? "多选题" : "单选题"}</span>
+              <b>{mode === "study" ? (isReview ? "复习题 · 再检查一次" : "背题模式") : "测试模式"}</b>
+            </div>
             <h1>{current.question}</h1>
             <div className="options">
               {current.options.map((option, index) => {
@@ -172,7 +181,7 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
             </div>
 
             {mode === "study" && revealed && <div className={`feedback ${isCorrect ? "right" : "wrong-feedback"}`}>
-              <strong>{isCorrect ? (isReview ? "复答正确，这道题已掌握" : "回答正确") : "回答错误，稍后会再次出现"}</strong>
+              <strong>{isCorrect ? (isReview ? "复答正确，这道题已掌握" : "回答正确") : "回答错误，将在随机间隔后再次出现"}</strong>
               <span>正确答案：{current.correctAnswer.join("、")}</span>
             </div>}
 
