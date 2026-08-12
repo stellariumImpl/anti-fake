@@ -252,7 +252,7 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
             <div className="question-meta">
               <span>{current.type === "multiple" ? "多选题" : "单选题"}</span>
               <div className="meta-actions">
-                <b>{mode === "study" ? favoriteOnly ? "只刷收藏" : isReview ? "复习题 · 再检查一次" : "背题模式" : "测试模式"}</b>
+                <b>{mode === "study" ? favoriteOnly ? "只刷收藏" : isReview ? "复习题 · 再检查一次" : "背题模式" : `第 ${cursor + 1} / ${queue.length} 题`}</b>
                 <button className={`favorite-button ${favoriteIds.includes(current.index) ? "is-favorite" : ""}`} onClick={toggleFavorite} aria-label={favoriteIds.includes(current.index) ? "取消收藏" : "收藏题目"}>
                   {favoriteIds.includes(current.index) ? "★" : "☆"}
                 </button>
