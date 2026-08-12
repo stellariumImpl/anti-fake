@@ -29,6 +29,9 @@ type StoredSession = {
 
 const FAVORITES_KEY = "fanjia-favorite-questions";
 const SESSION_KEY = "fanjia-training-session-v1";
+const DEVICE_ID_KEY = "fanjia-device-id";
+const DEVICE_TOKEN_KEY = "fanjia-device-token";
+const DEVICE_INIT_URL = "https://anti-fake-d1g0qfjj5c62c3fbf-1466925244.ap-shanghai.app.tcloudbase.com/device/init";
 
 const shuffle = (items: Question[]) => {
   const next = [...items];
@@ -61,6 +64,22 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
   const isCorrect = current ? answerIsCorrect(current, selected) : false;
   const isReview = current ? reviewIds.includes(current.index) : false;
   const testSize = Math.min(20, questions.length);
+
+  useEffect(() => {
+    if (localStorage.getItem(DEVICE_ID_KEY) && localStorage.getItem(DEVICE_TOKEN_KEY)) return;
+    let cancelled = false;
+    fetch(DEVICE_INIT_URL, { method: "POST" })
+      .then((response) => response.ok ? response.json() : Promise.reject(new Error("device init failed")))
+      .then((data: { ok?: boolean; deviceId?: string; deviceToken?: string }) => {
+        if (cancelled || !data.ok || !data.deviceId || !data.deviceToken) return;
+        localStorage.setItem(DEVICE_ID_KEY, data.deviceId);
+        localStorage.setItem(DEVICE_TOKEN_KEY, data.deviceToken);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const startMode = useCallback((nextMode: Mode, onlyFavorites = false) => {
     const source = nextMode === "study" && onlyFavorites ? questions.filter((question) => favoriteIds.includes(question.index)) : questions;
