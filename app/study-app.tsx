@@ -219,17 +219,10 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
     <main className="app-shell">
       <header>
         <div className="brand">反假训练</div>
-        <div className="header-controls">
-          <nav aria-label="训练模式">
-            <button className={mode === "study" ? "active" : ""} onClick={() => startMode("study")}>背题模式</button>
-            <button className={mode === "test" ? "active" : ""} onClick={() => startMode("test")}>测试模式</button>
-          </nav>
-          {mode === "study" && <label className="favorite-toggle">
-            <input type="checkbox" checked={favoriteOnly} onChange={(event) => startMode("study", event.target.checked)} />
-            <span className="toggle-track"><i /></span>
-            <span>只刷收藏</span>
-          </label>}
-        </div>
+        <nav aria-label="训练模式">
+          <button className={mode === "study" ? "active" : ""} onClick={() => startMode("study")}>背题模式</button>
+          <button className={mode === "test" ? "active" : ""} onClick={() => startMode("test")}>测试模式</button>
+        </nav>
       </header>
 
       <section className="content" aria-live="polite">
@@ -259,6 +252,11 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
             <div className="question-meta">
               <span>{current.type === "multiple" ? "多选题" : "单选题"}</span>
               <div className="meta-actions">
+                {mode === "study" && <label className={`favorite-filter ${favoriteOnly ? "is-on" : ""}`}>
+                  <input type="checkbox" checked={favoriteOnly} onChange={(event) => startMode("study", event.target.checked)} />
+                  <span>★</span>
+                  <em>只刷收藏</em>
+                </label>}
                 <b>{mode === "study" ? favoriteOnly ? "只刷收藏" : isReview ? "复习题 · 再检查一次" : "背题模式" : "测试模式"}</b>
                 <button className={`favorite-button ${favoriteIds.includes(current.index) ? "is-favorite" : ""}`} onClick={toggleFavorite} aria-label={favoriteIds.includes(current.index) ? "取消收藏" : "收藏题目"}>
                   {favoriteIds.includes(current.index) ? "★" : "☆"}
