@@ -18,8 +18,8 @@
       "correct": true,
       "time": "2026-08-10T14:30:00.000Z",
       "index": 4,
-      "correctCount": 1,
-      "lastTime": "2026-08-11T00:16:52.901Z"
+      "correctCount": 2,
+      "lastTime": "2026-08-12T00:42:36.615Z"
     },
     {
       "question": "金融机构将冠字号码信息存储在本行现金清分中心或社会清分机构的，应在现金对外支付后至少保存（），并确保数据的安全。",
@@ -137,8 +137,9 @@
       "type": "single",
       "correct": true,
       "time": "2026-08-11T01:45:17.819Z",
-      "correctCount": 1,
-      "index": 148
+      "correctCount": 2,
+      "index": 148,
+      "lastTime": "2026-08-12T01:05:22.817Z"
     },
     {
       "question": "人民币2015年版100元的光变镂空开窗安全线（）。",
@@ -500,6 +501,186 @@
       "time": "2026-08-11T03:12:08.349Z",
       "correctCount": 1,
       "index": 221
+    },
+    {
+      "question": "人民币1999年版（）应用了横竖双号码。",
+      "options": [
+        "100元、50元",
+        "50元、20元",
+        "100元、10元",
+        "5元、1元"
+      ],
+      "userAnswer": [
+        "100元、50元"
+      ],
+      "correctAnswer": [
+        "100元、50元"
+      ],
+      "type": "single",
+      "correct": true,
+      "time": "2026-08-11T03:20:01.694Z",
+      "correctCount": 1,
+      "index": 222
+    },
+    {
+      "question": "第二版欧元有（）种面额。",
+      "options": [
+        "5",
+        "6",
+        "4",
+        "7"
+      ],
+      "userAnswer": [
+        "6"
+      ],
+      "correctAnswer": [
+        "6"
+      ],
+      "type": "single",
+      "correct": true,
+      "time": "2026-08-12T00:24:48.082Z",
+      "correctCount": 1,
+      "index": 225
+    },
+    {
+      "question": "现行流通人民币的纸张在紫外光下（）。",
+      "options": [
+        "都有荧光反应",
+        "10元以下钞纸有荧光反应",
+        "都无荧光反应",
+        "20元及以上钞纸有荧光反应"
+      ],
+      "userAnswer": [
+        "都无荧光反应"
+      ],
+      "correctAnswer": [
+        "都无荧光反应"
+      ],
+      "type": "single",
+      "correct": true,
+      "time": "2026-08-12T00:26:09.746Z",
+      "correctCount": 1,
+      "index": 226
+    },
+    {
+      "question": "1990以后发行的美元纸币加入了缩微文字特征，观察这一特征需要（）。",
+      "options": [
+        "红外光",
+        "紫外光",
+        "放大镜",
+        "荧光"
+      ],
+      "userAnswer": [
+        "放大镜"
+      ],
+      "correctAnswer": [
+        "放大镜"
+      ],
+      "type": "single",
+      "correct": true,
+      "time": "2026-08-12T00:26:13.546Z",
+      "correctCount": 1,
+      "index": 227
+    },
+    {
+      "question": "人民币2015年版100元新增加的防伪特征有（）。",
+      "options": [
+        "白水印",
+        "光彩光变面额数字",
+        "无色荧光面额数字",
+        "凹印缩微文字"
+      ],
+      "userAnswer": [
+        "光彩光变面额数字"
+      ],
+      "correctAnswer": [
+        "光彩光变面额数字"
+      ],
+      "type": "single",
+      "correct": true,
+      "time": "2026-08-12T00:53:06.049Z",
+      "correctCount": 1,
+      "index": 231
+    },
+    {
+      "question": "金融机构的冠字号码查询信息系统应当采用SFTP方式（）。",
+      "options": [
+        "查询",
+        "记录",
+        "存储",
+        "传输数据"
+      ],
+      "userAnswer": [
+        "传输数据"
+      ],
+      "correctAnswer": [
+        "传输数据"
+      ],
+      "type": "single",
+      "correct": true,
+      "time": "2026-08-12T01:05:26.283Z",
+      "correctCount": 1,
+      "index": 235
+    },
+    {
+      "question": "冠字号码查询单位应向查询人以（）形式反馈查询结果。",
+      "options": [
+        "口头；",
+        "《冠字号码查询结果通知书》；",
+        "邮件；",
+        "电话。"
+      ],
+      "userAnswer": [
+        "《冠字号码查询结果通知书》；"
+      ],
+      "correctAnswer": [
+        "《冠字号码查询结果通知书》；"
+      ],
+      "type": "single",
+      "correct": true,
+      "time": "2026-08-12T01:05:43.099Z",
+      "correctCount": 1,
+      "index": 236
+    },
+    {
+      "question": "金融机构对清分中发现的假币实物，正确的处理方式是（）。",
+      "options": [
+        "退回来源单位；",
+        "和上门收款中发现假币一起存放；",
+        "直接销毁；",
+        "按照假外币纸币及各种假硬币方式处理。"
+      ],
+      "userAnswer": [
+        "按照假外币纸币及各种假硬币方式处理。"
+      ],
+      "correctAnswer": [
+        "按照假外币纸币及各种假硬币方式处理。"
+      ],
+      "type": "single",
+      "correct": true,
+      "time": "2026-08-12T01:09:22.116Z",
+      "correctCount": 1,
+      "index": 240
+    },
+    {
+      "question": "根据法律规定，人民币（）。",
+      "options": [
+        "主币、辅币都是无限法偿；",
+        "主币无限法偿，辅币有限法偿；",
+        "主币、辅币都是有限法偿；",
+        "大面额主币无限法偿，小面额主币有限法偿。"
+      ],
+      "userAnswer": [
+        "主币、辅币都是无限法偿；"
+      ],
+      "correctAnswer": [
+        "主币、辅币都是无限法偿；"
+      ],
+      "type": "single",
+      "correct": true,
+      "time": "2026-08-12T01:11:36.864Z",
+      "correctCount": 1,
+      "index": 244
     }
   ],
   "wrong": [
@@ -2009,7 +2190,9 @@
       "type": "single",
       "correct": false,
       "time": "2026-08-11T00:35:00.000Z",
-      "index": 91
+      "index": 91,
+      "wrongCount": 1,
+      "lastTime": "2026-08-12T01:08:25.250Z"
     },
     {
       "question": "《中华人民共和国中国人民银行法》明确规定，“发行人民币，管理人民币流通”是（）的法定职责。",
@@ -3959,6 +4142,288 @@
       "time": "2026-08-11T03:10:25.635Z",
       "wrongCount": 1,
       "index": 219
+    },
+    {
+      "question": "关于人民币2019年版1元凹印缩微文字特征，正确的表述是（）。",
+      "options": [
+        "在正面大面额数字内",
+        "在正面团花中有凹印缩微",
+        "在正面主景下方有凹印缩微",
+        "在背面景下方有数排凹印缩微"
+      ],
+      "userAnswer": [
+        "在正面团花中有凹印缩微"
+      ],
+      "correctAnswer": [
+        "在正面大面额数字内"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-11T03:23:18.956Z",
+      "wrongCount": 1,
+      "index": 223
+    },
+    {
+      "question": "前后晃动观察彩钞版100美元，正面墨水瓶里的自由钟图案和右下角面额数字100的颜色变化为（）。",
+      "options": [
+        "铜变绿",
+        "绿变蓝",
+        "绿变黑",
+        "金变绿"
+      ],
+      "userAnswer": [
+        "绿变黑"
+      ],
+      "correctAnswer": [
+        "铜变绿"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-11T09:24:19.032Z",
+      "wrongCount": 1,
+      "index": 224
+    },
+    {
+      "question": "第五套人民币正面的主景人像、行名、面额、盲文面额标记均应用了（）。",
+      "options": [
+        "胶版印刷",
+        "凸印印刷",
+        "雕刻凹版印刷",
+        "丝网印刷"
+      ],
+      "userAnswer": [
+        "胶版印刷"
+      ],
+      "correctAnswer": [
+        "雕刻凹版印刷"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-12T00:26:20.046Z",
+      "wrongCount": 1,
+      "index": 228
+    },
+    {
+      "question": "人民币2005年版100元和50元的横冠字号码由前4位暗红色和后6位黑色号码组成，其特征是（）。",
+      "options": [
+        "号码整体有磁性",
+        "暗红色部分有磁性",
+        "黑色部分有磁性",
+        "黑色部分无磁性"
+      ],
+      "userAnswer": [
+        "号码整体有磁性"
+      ],
+      "correctAnswer": [
+        "黑色部分有磁性"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-12T00:50:51.050Z",
+      "wrongCount": 2,
+      "index": 229,
+      "lastTime": "2026-08-12T00:50:58.779Z"
+    },
+    {
+      "question": "关于在人民币2019版50元假币实物背面加盖“假币”印章的位置，正确的表述是（）。",
+      "options": [
+        "背面右侧",
+        "背面右上角",
+        "背面左侧",
+        "背面中间"
+      ],
+      "userAnswer": [
+        "背面右侧"
+      ],
+      "correctAnswer": [
+        "背面中间"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-12T00:51:19.965Z",
+      "wrongCount": 2,
+      "index": 230,
+      "lastTime": "2026-08-12T00:51:24.297Z"
+    },
+    {
+      "question": "人民币2019年版50元在（）应用红外特征。",
+      "options": [
+        "正面毛泽东头像；",
+        "正面国徽；",
+        "背面布达拉宫中部和右侧图案；",
+        "背面左侧胶印底纹。"
+      ],
+      "userAnswer": [
+        "背面左侧胶印底纹。"
+      ],
+      "correctAnswer": [
+        "背面布达拉宫中部和右侧图案；"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-12T00:53:21.131Z",
+      "wrongCount": 1,
+      "index": 232
+    },
+    {
+      "question": "金融机构缴存人民银行的回笼款中发现的假币应当由（）。",
+      "options": [
+        "人民银行没收",
+        "金融机构收缴",
+        "金融机构清分中心收缴",
+        "金融机构清分中心没收"
+      ],
+      "userAnswer": [
+        "金融机构清分中心收缴"
+      ],
+      "correctAnswer": [
+        "人民银行没收"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-12T01:02:04.266Z",
+      "wrongCount": 1,
+      "index": 233
+    },
+    {
+      "question": "下列不属于冠字号码查询单位填制的是（）。",
+      "options": [
+        "《冠字号码查询结果通知书》",
+        "《冠字号码查询申请表》",
+        "《人民币冠字号码查询情况统计表》",
+        "《冠字号码查询登记簿》"
+      ],
+      "userAnswer": [
+        "《人民币冠字号码查询情况统计表》"
+      ],
+      "correctAnswer": [
+        "《冠字号码查询申请表》"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-12T01:02:15.749Z",
+      "wrongCount": 1,
+      "index": 234
+    },
+    {
+      "question": "透光观察，可见第一版欧元纸币全埋安全线上有镂空文字（）。",
+      "options": [
+        "欧元符号和面额数字",
+        "人像和面额数字",
+        "EURO和面额数字",
+        "门窗和面额数字"
+      ],
+      "userAnswer": [
+        "欧元符号和面额数字"
+      ],
+      "correctAnswer": [
+        "EURO和面额数字"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-12T01:05:51.350Z",
+      "wrongCount": 1,
+      "index": 237
+    },
+    {
+      "question": "鉴定单位在提供货币真伪鉴定服务时，（）。",
+      "options": [
+        "待鉴定货币数量大可收费；",
+        "按待鉴定货币数量酌情收费；",
+        "应当无偿鉴定；",
+        "以上都不对。"
+      ],
+      "userAnswer": [
+        "以上都不对。"
+      ],
+      "correctAnswer": [
+        "应当无偿鉴定；"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-12T01:08:36.349Z",
+      "wrongCount": 1,
+      "index": 238
+    },
+    {
+      "question": "人民币1999年版20元使用了（）安全线。",
+      "options": [
+        "磁性全息",
+        "光变",
+        "全埋磁性",
+        "动感光变"
+      ],
+      "userAnswer": [
+        "磁性全息"
+      ],
+      "correctAnswer": [
+        "全埋磁性"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-12T01:08:46.550Z",
+      "wrongCount": 1,
+      "index": 239
+    },
+    {
+      "question": "平视票面观察，人民币2015年版100元的光彩光变面额数字颜色（）。",
+      "options": [
+        "以蓝色为主",
+        "以金色为主",
+        "以品红色为主",
+        "以绿色为主"
+      ],
+      "userAnswer": [
+        "以金色为主"
+      ],
+      "correctAnswer": [
+        "以绿色为主"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-12T01:10:02.318Z",
+      "wrongCount": 1,
+      "index": 241
+    },
+    {
+      "question": "冠字号码查询业务原则上应采取在（）查询的方式。",
+      "options": [
+        "金融机构管理部门",
+        "业务发生网点",
+        "当地人民银行",
+        "业务发生网点上一级行"
+      ],
+      "userAnswer": [
+        "当地人民银行"
+      ],
+      "correctAnswer": [
+        "业务发生网点"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-12T01:10:48.317Z",
+      "wrongCount": 1,
+      "index": 242
+    },
+    {
+      "question": "人民币2015年版100元应用的有色荧光竖号码位于（）。",
+      "options": [
+        "正面左下方",
+        "正面右侧",
+        "背面左下方",
+        "背面右侧"
+      ],
+      "userAnswer": [
+        "背面右侧"
+      ],
+      "correctAnswer": [
+        "正面右侧"
+      ],
+      "type": "single",
+      "correct": false,
+      "time": "2026-08-12T01:11:10.317Z",
+      "wrongCount": 1,
+      "index": 243
     }
   ]
 }

@@ -11,10 +11,11 @@ export type Question = {
   index: number;
 };
 
-type Mode = "study" | "test" | "favorite";
+type Mode = "study" | "test";
 type TestAnswer = { question: Question; selected: string[]; correct: boolean };
 type StoredSession = {
-  mode: Mode;
+  mode: Mode | "favorite";
+  favoriteOnly?: boolean;
   queue: number[];
   cursor: number;
   selected: string[];
@@ -53,6 +54,7 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
   const [testAnswers, setTestAnswers] = useState<TestAnswer[]>([]);
   const [finished, setFinished] = useState(false);
   const [favoriteIds, setFavoriteIds] = useState<number[]>([]);
+  const [favoriteOnly, setFavoriteOnly] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
   const current = queue[cursor];
@@ -60,9 +62,10 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
   const isReview = current ? reviewIds.includes(current.index) : false;
   const testSize = Math.min(20, questions.length);
 
-  const startMode = useCallback((nextMode: Mode) => {
-    const source = nextMode === "favorite" ? questions.filter((question) => favoriteIds.includes(question.index)) : questions;
+  const startMode = useCallback((nextMode: Mode, onlyFavorites = false) => {
+    const source = nextMode === "study" && onlyFavorites ? questions.filter((question) => favoriteIds.includes(question.index)) : questions;
     setMode(nextMode);
+    setFavoriteOnly(nextMode === "study" && onlyFavorites);
     setQueue(shuffle(source).slice(0, nextMode === "test" ? testSize : source.length));
     setCursor(0);
     setSelected([]);
@@ -83,7 +86,8 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
       if (stored) {
         const restoredQueue = stored.queue.map((id) => byIndex.get(id)).filter((question): question is Question => Boolean(question));
         if (restoredQueue.length && stored.cursor >= 0 && stored.cursor < restoredQueue.length) {
-          setMode(stored.mode);
+          setMode(stored.mode === "test" ? "test" : "study");
+          setFavoriteOnly(Boolean(stored.favoriteOnly || stored.mode === "favorite"));
           setQueue(restoredQueue);
           setCursor(stored.cursor);
           setSelected(stored.selected);
@@ -113,6 +117,7 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
     if (!loaded || !queue.length) return;
     const stored: StoredSession = {
       mode,
+      favoriteOnly,
       queue: queue.map((question) => question.index),
       cursor,
       selected,
@@ -124,13 +129,13 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
       finished,
     };
     sessionStorage.setItem(SESSION_KEY, JSON.stringify(stored));
-  }, [cursor, finished, loaded, masteredIds, missCounts, mode, queue, revealed, reviewIds, selected, testAnswers]);
+  }, [cursor, favoriteOnly, finished, loaded, masteredIds, missCounts, mode, queue, revealed, reviewIds, selected, testAnswers]);
 
   const toggleFavorite = () => {
     if (!current) return;
     const adding = !favoriteIds.includes(current.index);
     setFavoriteIds((prev) => adding ? [...prev, current.index] : prev.filter((id) => id !== current.index));
-    if (adding && mode !== "favorite") {
+    if (adding && !favoriteOnly) {
       setQueue((prev) => {
         if (prev.slice(cursor + 1).some((question) => question.index === current.index)) return prev;
         const next = [...prev];
@@ -165,7 +170,8 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
         const target = cursor + gap + 1;
         if (target > next.length) {
           const needed = target - next.length;
-          const fillers = shuffle(questions.filter((question) => question.index !== current.index)).slice(0, needed);
+          const fillerSource = favoriteOnly ? questions.filter((question) => favoriteIds.includes(question.index)) : questions;
+          const fillers = shuffle(fillerSource.filter((question) => question.index !== current.index)).slice(0, needed);
           next.push(...fillers);
         }
         const insertAt = Math.min(target, next.length);
@@ -213,21 +219,27 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
     <main className="app-shell">
       <header>
         <div className="brand">反假训练</div>
-        <nav aria-label="训练模式">
-          <button className={mode === "study" ? "active" : ""} onClick={() => startMode("study")}>背题模式</button>
-          <button className={mode === "test" ? "active" : ""} onClick={() => startMode("test")}>测试模式</button>
-          <button className={mode === "favorite" ? "active" : ""} onClick={() => startMode("favorite")}>收藏模式</button>
-        </nav>
+        <div className="header-controls">
+          <nav aria-label="训练模式">
+            <button className={mode === "study" ? "active" : ""} onClick={() => startMode("study")}>背题模式</button>
+            <button className={mode === "test" ? "active" : ""} onClick={() => startMode("test")}>测试模式</button>
+          </nav>
+          {mode === "study" && <label className="favorite-toggle">
+            <input type="checkbox" checked={favoriteOnly} onChange={(event) => startMode("study", event.target.checked)} />
+            <span className="toggle-track"><i /></span>
+            <span>只刷收藏</span>
+          </label>}
+        </div>
       </header>
 
       <section className="content" aria-live="polite">
         {finished ? (
           <div className="result-card">
-            {mode !== "test" ? <>
+            {mode === "study" ? <>
               <p className="kicker">本轮完成</p>
               <h1>{reviewIds.length ? `还有 ${reviewIds.length} 道题需要巩固` : "这一轮全部掌握"}</h1>
               <p>共掌握 {masteredIds.length} 道题。答错的题已经在本轮后段重新检查，只有复答正确才算掌握。</p>
-              <button className="primary" onClick={() => startMode(mode)}>{mode === "favorite" ? "再练收藏题" : "再背一轮"}</button>
+              <button className="primary" onClick={() => startMode("study", favoriteOnly)}>{favoriteOnly ? "再练收藏题" : "再背一轮"}</button>
             </> : <>
               <p className="kicker">测试结果</p>
               <div className="score">{testCorrect}<span> / {testAnswers.length}</span></div>
@@ -247,7 +259,7 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
             <div className="question-meta">
               <span>{current.type === "multiple" ? "多选题" : "单选题"}</span>
               <div className="meta-actions">
-                <b>{mode === "study" ? (isReview ? "复习题 · 再检查一次" : "背题模式") : mode === "favorite" ? "收藏模式" : "测试模式"}</b>
+                <b>{mode === "study" ? favoriteOnly ? "只刷收藏" : isReview ? "复习题 · 再检查一次" : "背题模式" : "测试模式"}</b>
                 <button className={`favorite-button ${favoriteIds.includes(current.index) ? "is-favorite" : ""}`} onClick={toggleFavorite} aria-label={favoriteIds.includes(current.index) ? "取消收藏" : "收藏题目"}>
                   {favoriteIds.includes(current.index) ? "★" : "☆"}
                 </button>
@@ -276,11 +288,11 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
               {mode === "test" ? (cursor === queue.length - 1 ? "提交测试" : "下一题") : revealed ? "继续" : "确认答案"}
             </button>
           </article>
-        </> : mode === "favorite" ? <div className="result-card empty-favorites">
-          <p className="kicker">收藏模式</p>
+        </> : mode === "study" && favoriteOnly ? <div className="result-card empty-favorites">
+          <p className="kicker">只刷收藏</p>
           <h1>还没有收藏题目</h1>
           <p>在背题或测试时点击星标，收藏的题会安排到后面再出现。</p>
-          <button className="primary" onClick={() => startMode("study")}>去背题</button>
+          <button className="primary" onClick={() => startMode("study", false)}>关闭收藏筛选</button>
         </div> : null}
       </section>
     </main>
