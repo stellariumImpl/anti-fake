@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 export type Question = {
   question: string;
@@ -9,6 +9,8 @@ export type Question = {
   type: "single" | "multiple";
   correct: boolean;
   index: number;
+  questionHash?: string;
+  favorite?: boolean;
 };
 
 type Mode = "study" | "test";
@@ -32,6 +34,23 @@ const SESSION_KEY = "fanjia-training-session-v1";
 const DEVICE_ID_KEY = "fanjia-device-id";
 const DEVICE_TOKEN_KEY = "fanjia-device-token";
 const DEVICE_INIT_URL = "https://anti-fake-d1g0qfjj5c62c3fbf-1466925244.ap-shanghai.app.tcloudbase.com/device/init";
+const MY_QUESTIONS_URL = "https://anti-fake-d1g0qfjj5c62c3fbf-1466925244.ap-shanghai.app.tcloudbase.com/my/questions";
+const FAVORITE_SET_URL = "https://anti-fake-d1g0qfjj5c62c3fbf-1466925244.ap-shanghai.app.tcloudbase.com/favorite/set";
+const ANSWER_RECORD_URL = "https://anti-fake-d1g0qfjj5c62c3fbf-1466925244.ap-shanghai.app.tcloudbase.com/answer/record";
+
+type QuestionSource = "local" | "cloud";
+
+type CloudQuestion = {
+  id?: string;
+  questionHash?: string;
+  question?: string;
+  options?: string[];
+  correctAnswer?: string[];
+  correctAnswers?: string[];
+  type?: "single" | "multiple" | string;
+  lastIsCorrect?: boolean;
+  favorite?: boolean;
+};
 
 const shuffle = (items: Question[]) => {
   const next = [...items];
@@ -45,7 +64,39 @@ const shuffle = (items: Question[]) => {
 const answerIsCorrect = (question: Question, selected: string[]) =>
   selected.length === question.correctAnswer.length && selected.every((answer) => question.correctAnswer.includes(answer));
 
+const stableIndex = (value: string, fallback: number) => {
+  let hash = 0;
+  for (let i = 0; i < value.length; i += 1) hash = Math.imul(31, hash) + value.charCodeAt(i) | 0;
+  return Math.abs(hash) || fallback + 1;
+};
+
+const normalizeCloudQuestions = (items: CloudQuestion[]) =>
+  items.flatMap((item, index): Question[] => {
+    const question = String(item.question || "").trim();
+    const options = Array.isArray(item.options) ? item.options.filter(Boolean) : [];
+    const correctAnswer = Array.isArray(item.correctAnswer)
+      ? item.correctAnswer.filter(Boolean)
+      : Array.isArray(item.correctAnswers)
+        ? item.correctAnswers.filter(Boolean)
+        : [];
+    if (!question || options.length < 2 || correctAnswer.length < 1) return [];
+    return [{
+      question,
+      options,
+      correctAnswer,
+      type: item.type === "multiple" ? "multiple" : "single",
+      correct: item.lastIsCorrect === true,
+      questionHash: item.questionHash,
+      favorite: item.favorite === true,
+      index: stableIndex(item.questionHash || item.id || question, index),
+    }];
+  });
+
 export default function StudyApp({ questions }: { questions: Question[]; wrongCount?: number }) {
+  const [activeQuestions, setActiveQuestions] = useState<Question[]>(questions);
+  const [questionSource, setQuestionSource] = useState<QuestionSource>("local");
+  const [cloudStatus, setCloudStatus] = useState("正在同步云端题库…");
+  const [cloudLoading, setCloudLoading] = useState(false);
   const [mode, setMode] = useState<Mode>("study");
   const [queue, setQueue] = useState<Question[]>(questions);
   const [cursor, setCursor] = useState(0);
@@ -63,26 +114,111 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
   const current = queue[cursor];
   const isCorrect = current ? answerIsCorrect(current, selected) : false;
   const isReview = current ? reviewIds.includes(current.index) : false;
-  const testSize = Math.min(20, questions.length);
+  const testSize = Math.min(20, activeQuestions.length);
+  const cloudFavoriteIds = useMemo(
+    () => activeQuestions.filter((question) => question.favorite).map((question) => question.index),
+    [activeQuestions]
+  );
+
+  const ensureDevice = useCallback(async () => {
+    const storedDeviceId = localStorage.getItem(DEVICE_ID_KEY);
+    const storedDeviceToken = localStorage.getItem(DEVICE_TOKEN_KEY);
+    if (storedDeviceId && storedDeviceToken) {
+      return { deviceId: storedDeviceId, deviceToken: storedDeviceToken };
+    }
+    const response = await fetch(DEVICE_INIT_URL, { method: "POST" });
+    if (!response.ok) throw new Error("设备初始化失败");
+    const data = await response.json() as { ok?: boolean; deviceId?: string; deviceToken?: string };
+    if (!data.ok || !data.deviceId || !data.deviceToken) throw new Error("设备身份创建失败");
+    localStorage.setItem(DEVICE_ID_KEY, data.deviceId);
+    localStorage.setItem(DEVICE_TOKEN_KEY, data.deviceToken);
+    return { deviceId: data.deviceId, deviceToken: data.deviceToken };
+  }, []);
+
+  const loadCloudQuestions = useCallback(async () => {
+    setCloudLoading(true);
+    setCloudStatus("正在同步云端题库…");
+    try {
+      const device = await ensureDevice();
+      const response = await fetch(MY_QUESTIONS_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(device),
+      });
+      const data = await response.json() as { ok?: boolean; error?: string; questions?: CloudQuestion[] };
+      if (!response.ok || !data.ok) throw new Error(data.error || "云端题库读取失败");
+      const nextQuestions = normalizeCloudQuestions(data.questions || []);
+      if (!nextQuestions.length) {
+        setQuestionSource("local");
+        setActiveQuestions(questions);
+        setCloudStatus("云端还没有题，正在使用本地题库");
+        return;
+      }
+      sessionStorage.removeItem(SESSION_KEY);
+      setQuestionSource("cloud");
+      setActiveQuestions(nextQuestions);
+      setCloudStatus(`云端个人题库 · ${nextQuestions.length} 题`);
+    } catch {
+      setQuestionSource("local");
+      setActiveQuestions(questions);
+      setCloudStatus("云端暂不可用，正在使用本地题库");
+    } finally {
+      setCloudLoading(false);
+    }
+  }, [ensureDevice, questions]);
+
+  const syncFavorite = useCallback(async (question: Question, favorite: boolean) => {
+    if (questionSource !== "cloud" || !question.questionHash) return;
+    try {
+      const device = await ensureDevice();
+      await fetch(FAVORITE_SET_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...device,
+          questionHash: question.questionHash,
+          favorite,
+        }),
+      });
+    } catch {
+      setCloudStatus("收藏已在本机更新，云端同步稍后可重试");
+    }
+  }, [ensureDevice, questionSource]);
+
+  const syncAnswer = useCallback(async (question: Question, userAnswers: string[], correct: boolean, answerMode: Mode) => {
+    if (questionSource !== "cloud" || !question.questionHash) return;
+    try {
+      const device = await ensureDevice();
+      await fetch(ANSWER_RECORD_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...device,
+          questionHash: question.questionHash,
+          userAnswers,
+          correct,
+          mode: answerMode,
+        }),
+      });
+    } catch {
+      setCloudStatus("答题结果已在本机记录，云端同步稍后可重试");
+    }
+  }, [ensureDevice, questionSource]);
 
   useEffect(() => {
-    if (localStorage.getItem(DEVICE_ID_KEY) && localStorage.getItem(DEVICE_TOKEN_KEY)) return;
     let cancelled = false;
-    fetch(DEVICE_INIT_URL, { method: "POST" })
-      .then((response) => response.ok ? response.json() : Promise.reject(new Error("device init failed")))
-      .then((data: { ok?: boolean; deviceId?: string; deviceToken?: string }) => {
-        if (cancelled || !data.ok || !data.deviceId || !data.deviceToken) return;
-        localStorage.setItem(DEVICE_ID_KEY, data.deviceId);
-        localStorage.setItem(DEVICE_TOKEN_KEY, data.deviceToken);
+    loadCloudQuestions()
+      .then(() => {
+        if (cancelled) return;
       })
       .catch(() => {});
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [loadCloudQuestions]);
 
   const startMode = useCallback((nextMode: Mode, onlyFavorites = false) => {
-    const source = nextMode === "study" && onlyFavorites ? questions.filter((question) => favoriteIds.includes(question.index)) : questions;
+    const source = nextMode === "study" && onlyFavorites ? activeQuestions.filter((question) => favoriteIds.includes(question.index)) : activeQuestions;
     setMode(nextMode);
     setFavoriteOnly(nextMode === "study" && onlyFavorites);
     setQueue(shuffle(source).slice(0, nextMode === "test" ? testSize : source.length));
@@ -94,13 +230,15 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
     setMissCounts({});
     setTestAnswers([]);
     setFinished(false);
-  }, [favoriteIds, questions, testSize]);
+  }, [activeQuestions, favoriteIds, testSize]);
 
   useEffect(() => {
-    const byIndex = new Map(questions.map((question) => [question.index, question]));
+    const byIndex = new Map(activeQuestions.map((question) => [question.index, question]));
     try {
-      const storedFavorites = JSON.parse(localStorage.getItem(FAVORITES_KEY) ?? "[]") as number[];
-      setFavoriteIds(storedFavorites.filter((id) => byIndex.has(id)));
+      const nextFavoriteIds = questionSource === "cloud"
+        ? cloudFavoriteIds
+        : (JSON.parse(localStorage.getItem(FAVORITES_KEY) ?? "[]") as number[]).filter((id) => byIndex.has(id));
+      setFavoriteIds(nextFavoriteIds);
       const stored = JSON.parse(sessionStorage.getItem(SESSION_KEY) ?? "null") as StoredSession | null;
       if (stored) {
         const restoredQueue = stored.queue.map((id) => byIndex.get(id)).filter((question): question is Question => Boolean(question));
@@ -119,18 +257,40 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
             return question ? [{ question, selected: answer.selected, correct: answer.correct }] : [];
           }));
           setFinished(stored.finished);
-        } else setQueue(shuffle(questions));
-      } else setQueue(shuffle(questions));
+        } else {
+          const source = favoriteOnly ? activeQuestions.filter((question) => nextFavoriteIds.includes(question.index)) : activeQuestions;
+          setQueue(shuffle(source));
+        }
+      } else {
+        const source = favoriteOnly ? activeQuestions.filter((question) => nextFavoriteIds.includes(question.index)) : activeQuestions;
+        setQueue(shuffle(source));
+      }
     } catch {
-      setQueue(shuffle(questions));
+      const source = favoriteOnly ? activeQuestions.filter((question) => question.favorite) : activeQuestions;
+      setQueue(shuffle(source));
     }
     setLoaded(true);
-  }, [questions]);
+  }, [activeQuestions, cloudFavoriteIds, questionSource]);
 
   useEffect(() => {
-    if (!loaded) return;
+    if (!loaded || questionSource !== "cloud") return;
+    setFavoriteIds(cloudFavoriteIds);
+  }, [cloudFavoriteIds, loaded, questionSource]);
+
+  useEffect(() => {
+    if (!loaded || questionSource !== "cloud" || !favoriteOnly) return;
+    setQueue((prev) => {
+      const source = activeQuestions.filter((question) => cloudFavoriteIds.includes(question.index));
+      if (prev.length === source.length && prev.every((question) => cloudFavoriteIds.includes(question.index))) return prev;
+      return shuffle(source);
+    });
+    setCursor(0);
+  }, [activeQuestions, cloudFavoriteIds, favoriteOnly, loaded, questionSource]);
+
+  useEffect(() => {
+    if (!loaded || questionSource === "cloud") return;
     localStorage.setItem(FAVORITES_KEY, JSON.stringify(favoriteIds));
-  }, [favoriteIds, loaded]);
+  }, [favoriteIds, loaded, questionSource]);
 
   useEffect(() => {
     if (!loaded || !queue.length) return;
@@ -154,6 +314,19 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
     if (!current) return;
     const adding = !favoriteIds.includes(current.index);
     setFavoriteIds((prev) => adding ? [...prev, current.index] : prev.filter((id) => id !== current.index));
+    setActiveQuestions((prev) => prev.map((question) => question.index === current.index ? { ...question, favorite: adding } : question));
+    syncFavorite(current, adding);
+    if (!adding && favoriteOnly) {
+      setQueue((prev) => {
+        const next = prev.filter((question) => question.index !== current.index);
+        setCursor((value) => Math.min(value, Math.max(next.length - 1, 0)));
+        setSelected([]);
+        setRevealed(false);
+        setFinished(false);
+        return next;
+      });
+      return;
+    }
     if (adding && !favoriteOnly) {
       setQueue((prev) => {
         if (prev.slice(cursor + 1).some((question) => question.index === current.index)) return prev;
@@ -173,8 +346,10 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
 
   const submitStudy = () => {
     if (!current || !selected.length) return;
+    const correct = answerIsCorrect(current, selected);
+    syncAnswer(current, selected, correct, "study");
     setRevealed(true);
-    if (answerIsCorrect(current, selected)) {
+    if (correct) {
       setMasteredIds((prev) => prev.includes(current.index) ? prev : [...prev, current.index]);
       setReviewIds((prev) => prev.filter((id) => id !== current.index));
     } else {
@@ -189,7 +364,7 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
         const target = cursor + gap + 1;
         if (target > next.length) {
           const needed = target - next.length;
-          const fillerSource = favoriteOnly ? questions.filter((question) => favoriteIds.includes(question.index)) : questions;
+          const fillerSource = favoriteOnly ? activeQuestions.filter((question) => favoriteIds.includes(question.index)) : activeQuestions;
           const fillers = shuffle(fillerSource.filter((question) => question.index !== current.index)).slice(0, needed);
           next.push(...fillers);
         }
@@ -211,11 +386,12 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
   const submitTest = useCallback(() => {
     if (!current || !selected.length) return;
     const result = { question: current, selected, correct: answerIsCorrect(current, selected) };
+    syncAnswer(current, selected, result.correct, "test");
     setTestAnswers((prev) => [...prev, result]);
     if (cursor >= queue.length - 1) setFinished(true);
     else setCursor((value) => value + 1);
     setSelected([]);
-  }, [current, cursor, queue.length, selected]);
+  }, [current, cursor, queue.length, selected, syncAnswer]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -238,6 +414,10 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
     <main className="app-shell">
       <header>
         <div className="brand">反假训练</div>
+        <div className="cloud-source" title={cloudStatus}>
+          <span className={questionSource === "cloud" ? "online" : ""}>{questionSource === "cloud" ? "云端题库" : "本地题库"}</span>
+          <button type="button" onClick={loadCloudQuestions} disabled={cloudLoading}>{cloudLoading ? "同步中" : "刷新"}</button>
+        </div>
         <nav aria-label="训练模式">
           <button className={mode === "study" ? "active" : ""} onClick={() => startMode("study")}>背题模式</button>
           <button className={mode === "test" ? "active" : ""} onClick={() => startMode("test")}>测试模式</button>
