@@ -251,6 +251,41 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
           <article className="question-card">
             <div className="question-meta">
               <span>{current.type === "multiple" ? "多选题" : "单选题"}</span>
+              {mode === "study" && <div className="favorite-switch-row">
+                <span>全部题</span>
+                <label className="pixel-toggle-label" aria-label="只刷收藏题目">
+                  <input type="checkbox" className="pixel-checkbox" checked={favoriteOnly} onChange={(event) => startMode("study", event.target.checked)} />
+                  <span className="pixel-toggle-track">
+                    <span className="indicator-wrapper indicator-on-wrap">
+                      <svg viewBox="0 0 8 8" className="pixel-indicator" fill="currentColor" aria-hidden="true">
+                        <path d="M1,4h2v2H1zm1,1h2v2H2zm1,1h2v2H3zm1,-2h2v3H4zm1,-2h2v3H5zm1,-2h2v3H6z" />
+                      </svg>
+                    </span>
+                    <span className="indicator-wrapper indicator-off-wrap">
+                      <svg viewBox="0 0 8 8" className="pixel-indicator" fill="currentColor" aria-hidden="true">
+                        <path d="M3,3h2v2H3zM2,2h2v2H2zM1,1h2v2H1zM4,2h2v2H4zM5,1h2v2H5zM2,4h2v2H2zM1,5h2v2H1zM4,4h2v2H4zM5,5h2v2H5z" />
+                      </svg>
+                    </span>
+                    <span className="pixel-coin-thumb">
+                      <span className="face-svg face-sad">
+                        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                          <path d="M3,2h3v1H3zm7,1h3v-1h-3z" />
+                          <path d="M4,4h2v3H4zm6,0h2v3h-2z" />
+                          <path d="M3,11h2v2H3zm8,0h2v2h-2zm-6,-2h6v2H5z" />
+                        </svg>
+                      </span>
+                      <span className="face-svg face-happy">
+                        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                          <path d="M3,2h3v1H3zm7,0h3v1h-3z" />
+                          <path d="M4,4h2v3H4zm6,0h2v3h-2z" />
+                          <path d="M3,9h2v2H3zm8,0h2v2h-2zm-6,2h6v2H5z" />
+                        </svg>
+                      </span>
+                    </span>
+                  </span>
+                </label>
+                <span>只刷收藏</span>
+              </div>}
               <div className="meta-actions">
                 <b>{mode === "study" ? favoriteOnly ? "只刷收藏" : isReview ? "复习题 · 再检查一次" : "背题模式" : `第 ${cursor + 1} / ${queue.length} 题`}</b>
                 <label className="heart-container" aria-label={favoriteIds.includes(current.index) ? "取消收藏" : "收藏题目"}>
@@ -274,41 +309,6 @@ export default function StudyApp({ questions }: { questions: Question[]; wrongCo
                 </label>
               </div>
             </div>
-            {mode === "study" && <div className="favorite-switch-row">
-              <span>全部题</span>
-              <label className="pixel-toggle-label" aria-label="只刷收藏题目">
-                <input type="checkbox" className="pixel-checkbox" checked={favoriteOnly} onChange={(event) => startMode("study", event.target.checked)} />
-                <span className="pixel-toggle-track">
-                  <span className="indicator-wrapper indicator-on-wrap">
-                    <svg viewBox="0 0 8 8" className="pixel-indicator" fill="currentColor" aria-hidden="true">
-                      <path d="M1,4h2v2H1zm1,1h2v2H2zm1,1h2v2H3zm1,-2h2v3H4zm1,-2h2v3H5zm1,-2h2v3H6z" />
-                    </svg>
-                  </span>
-                  <span className="indicator-wrapper indicator-off-wrap">
-                    <svg viewBox="0 0 8 8" className="pixel-indicator" fill="currentColor" aria-hidden="true">
-                      <path d="M3,3h2v2H3zM2,2h2v2H2zM1,1h2v2H1zM4,2h2v2H4zM5,1h2v2H5zM2,4h2v2H2zM1,5h2v2H1zM4,4h2v2H4zM5,5h2v2H5z" />
-                    </svg>
-                  </span>
-                  <span className="pixel-coin-thumb">
-                    <span className="face-svg face-sad">
-                      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                        <path d="M3,2h3v1H3zm7,1h3v-1h-3z" />
-                        <path d="M4,4h2v3H4zm6,0h2v3h-2z" />
-                        <path d="M3,11h2v2H3zm8,0h2v2h-2zm-6,-2h6v2H5z" />
-                      </svg>
-                    </span>
-                    <span className="face-svg face-happy">
-                      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                        <path d="M3,2h3v1H3zm7,0h3v1h-3z" />
-                        <path d="M4,4h2v3H4zm6,0h2v3h-2z" />
-                        <path d="M3,9h2v2H3zm8,0h2v2h-2zm-6,2h6v2H5z" />
-                      </svg>
-                    </span>
-                  </span>
-                </span>
-              </label>
-              <span>只刷收藏</span>
-            </div>}
             <h1>{current.question}</h1>
             <div className="options">
               {current.options.map((option, index) => {
